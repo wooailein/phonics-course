@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>26 字母音口诀卡 · A4 可打印</title>
+<style>
+:root{
+  --ink:#1D2A38; --dim:#5D7183; --line:#D3DDE6; --paper:#FFFDF7;
+  --cyan:#0E9E93; --amber:#B07314; --soft:#F1F6F8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#E8EDF2;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+.toolbar{position:sticky;top:0;z-index:9;display:flex;gap:10px;align-items:center;justify-content:center;
+  padding:10px;background:#0C1626;color:#E9F2FF;font-size:14px}
+.toolbar button{height:38px;padding:0 18px;border-radius:10px;border:none;background:#39E1D4;color:#062B29;font-weight:800;font-size:14px;cursor:pointer}
+.toolbar span{opacity:.7}
+.sheet{
+  width:210mm;min-height:297mm;margin:16px auto;background:var(--paper);
+  padding:10mm 11mm;box-shadow:0 10px 40px rgba(20,40,60,.18);
+  position:relative;
+}
+h1{font-size:19pt;margin:0 0 1.6mm;letter-spacing:1px}
+h1 small{font-size:9pt;font-weight:500;color:var(--dim);letter-spacing:0}
+.lead{font-size:8.6pt;color:var(--dim);margin:0 0 3mm;line-height:1.45}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.8mm}
+.cell{border:0.4mm solid var(--line);border-radius:2.4mm;padding:1.7mm 2mm;background:#fff;position:relative;overflow:hidden}
+.cell .L{font-size:19pt;font-weight:900;line-height:1;letter-spacing:.5px}
+.cell .ipa{font-size:8.4pt;color:var(--cyan);font-weight:700;margin-top:.6mm}
+.cell .h{font-size:9.6pt;font-weight:800;margin-top:1.2mm;color:var(--ink)}
+.cell .m{font-size:7.2pt;color:var(--dim);line-height:1.35;margin-top:.6mm}
+.cell.dual{border-color:#E2C583;background:#FFFCF1}
+.cell.dual::after{content:"双读";position:absolute;right:1.4mm;top:1.4mm;font-size:6.4pt;font-weight:800;color:var(--amber);
+  background:#FBEFD2;border-radius:2mm;padding:.3mm 1.2mm}
+
+.duo{margin-top:4mm;display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.duo .b{border:0.4mm dashed #C9B27A;border-radius:2.4mm;padding:2.4mm 3mm;background:#FFFCF1}
+.duo h3{margin:0 0 1.4mm;font-size:10pt;color:var(--amber)}
+.duo p{margin:0;font-size:8.2pt;line-height:1.6;color:var(--ink)}
+.duo p i{font-style:normal;color:var(--cyan);font-weight:700}
+
+.tips{margin-top:3.6mm;border-top:0.4mm solid var(--line);padding-top:2.4mm}
+.tips h3{margin:0 0 1.6mm;font-size:10pt}
+.tips ol{margin:0;padding-left:5mm;font-size:8.2pt;line-height:1.65;color:#33465A}
+.tips li{margin-bottom:.8mm}
+.tips b{color:var(--ink)}
+.tips i{font-style:normal;color:var(--cyan)}
+
+.foot{margin-top:4mm;display:flex;justify-content:space-between;
+  font-size:7.4pt;color:#93A4B4;border-top:0.3mm solid var(--line);padding-top:2mm}
+
+@media print{
+  body{background:#fff}
+  .toolbar{display:none}
+  .sheet{margin:0;box-shadow:none;width:auto;min-height:auto;padding:0}
+  @page{size:A4 portrait;margin:10mm 11mm}
+  .cell,.duo .b{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button onclick="window.print()">打印这张卡</button>
+  <span>A4 竖版 · 建议彩印后贴书桌／夹进课本封皮</span>
+</div>
+
+<div class="sheet">
+  <h1>26 字母音口诀卡 <small>／ A–Z 的工作音，不是名字</small></h1>
+  <p class="lead">规则只有一条：<b>字母的名字 ≠ 它在单词里的工作音</b>。b 叫 /biː/，但在 bed 里只发 /b/。黄框的四个字母（L M N R）站的位置不同，音也不同。</p>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="duo">
+    <div class="b">
+      <h3>四个「双读」字母：看它在哪</h3>
+      <p>
+        <b>L</b> 前面 <i>乐乐</i>（light）／ 后面 <i>哦哦</i>（ball）<br>
+        <b>M</b> 前面 <i>么么</i>（map）／ 后面 <i>嗯嗯</i>·抿嘴、鼻子发音（him）<br>
+        <b>N</b> 前面 <i>呢呢</i>（no）／ 后面 <i>嗯嗯</i>·开口、舌尖抵上颚（sun）<br>
+        <b>R</b> 前面 <i>若若</i>（red）／ 后面 <i>儿儿</i>·轻轻儿化（car）
+      </p>
+    </div>
+    <div class="b">
+      <h3>每天 3 分钟怎么用</h3>
+      <p>
+        ① 手指点着字母，<b>念口诀</b>（不是念名字）；<br>
+        ② 从 A 串到 Z，一遍不落（<i>滚雪球</i>）；<br>
+        ③ 随手挑 3 个字，让孩子拆：<i>c-a-t → cat</i>；<br>
+        ④ 第二天先抽查昨天的，再加新的。
+      </p>
+    </div>
+  </div>
+
+  <div class="tips">
+    <h3>家长最容易漏的 4 个纠音点</h3>
+    <ol>
+      <li><b>V 别念成 W</b>：V 是上牙轻咬下唇、有声（very）；W 是圆唇、牙不碰唇（west）。</li>
+      <li><b>词尾别加「呃」</b>：bad 不要念成 ba-de，cat 不要念成 ca-te，结尾辅音短促收住。</li>
+      <li><b>M 收尾抿嘴、N 收尾开口</b>：him 靠鼻子出气、嘴唇闭合／ sun 嘴巴张开、舌尖抵上颚。</li>
+      <li><b>口诀只是钩子，不是标准音</b>：「丝丝」「咳咳」「阔阔」会带出中文腔，真正的音以点读课里的示范音为准。</li>
+    </ol>
+  </div>
+
+  <div class="foot"><span>拼读解码局 · 自然拼读启蒙课 · 配套物料</span><span>L1</span></div>
+</div>
+
+<script>
+var L=[
+ ['A','/æ/','哎哎','嘴超级扁',0],
+ ['B','/b/','波波','双唇闭合再放开',0],
+ ['C','/k/','咳咳','不送气',0],
+ ['D','/d/','的的','舌尖抵上牙龈',0],
+ ['E','/e/','哎哎','自然咧开、不用大',0],
+ ['F','/f/','抚抚','上齿轻咬下唇、无声',0],
+ ['G','/g/','哥哥','舌根顶住',0],
+ ['H','/h/','喝喝','轻轻呵气',0],
+ ['I','/ɪ/','衣衣','短、放松',0],
+ ['J','/dʒ/','句句','像「句」的起音',0],
+ ['K','/k/','咳咳','同 c',0],
+ ['L','/l/','乐乐 / 哦哦','前面乐乐、后面哦哦',1],
+ ['M','/m/','么么 / 嗯嗯','后面抿嘴、鼻子发音',1],
+ ['N','/n/','呢呢 / 嗯嗯','后面开口、舌尖抵上颚',1],
+ ['O','/ɒ/','啊啊','嘴超大',0],
+ ['P','/p/','坡坡','同「坡」的拼音',0],
+ ['Q','/kw/','阔阔','k 带一点 u',0],
+ ['R','/r/','若若 / 儿儿','前面若若、后面轻轻儿化',1],
+ ['S','/s/','丝丝','无声、像漏气',0],
+ ['T','/t/','特特','舌尖弹一下',0],
+ ['U','/ʌ/','阿阿','短、口型自然、不用大',0],
+ ['V','/v/','捂捂','上齿轻咬下唇、有声',0],
+ ['W','/w/','无无','嘟嘴巴',0],
+ ['X','/ks/','科四科四','k + s 连读',0],
+ ['Y','/j/','耶耶','起音像「衣」',0],
+ ['Z','/z/','子子','咬牙切齿、有声',0]
+];
+document.getElementById('grid').innerHTML=L.map(function(x){
+  return '<div class="cell'+(x[4]?' dual':'')+'">'+
+    '<div class="L">'+x[0]+'</div>'+
+    '<div class="ipa">'+x[1]+'</div>'+
+    '<div class="h">'+x[2]+'</div>'+
+    '<div class="m">'+x[3]+'</div></div>';
+}).join('');
+</script>
+</body>
+</html>

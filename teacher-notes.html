@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:,">
+<title>教学法手册 · 周育如这堂课怎么教</title>
+<style>
+:root{
+  --bg:#0C1626;--panel:#132135;--panel2:#182941;--line:#26394F;
+  --ink:#E9F2FF;--dim:#93A8C2;--cyan:#39E1D4;--amber:#FFC24B;--violet:#9B8CFF;--green:#4ADE80;--rose:#FF8FA3;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:radial-gradient(1200px 700px at 15% -10%,#16304C 0%,#0C1626 55%,#08111D 100%);
+  color:var(--ink);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-user-select:none;user-select:none;min-height:100vh;min-height:100dvh}
+#app{max-width:1000px;margin:0 auto;padding:0 20px 40px}
+
+.bar{display:flex;align-items:center;gap:10px;padding:14px 0 4px}
+.back{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--dim);
+  display:grid;place-items:center;text-decoration:none;flex:none}
+.kicker{font-size:12px;letter-spacing:2px;color:var(--cyan);font-weight:800}
+.prt{margin-left:auto;height:38px;padding:0 14px;border-radius:11px;border:1px solid var(--line);background:var(--panel);
+  color:var(--dim);font-size:13px;font-weight:700;cursor:pointer}
+h1{margin:10px 0 6px;font-size:27px;line-height:1.2}
+h1 em{font-style:normal;color:var(--amber)}
+.lead{margin:0 0 18px;color:var(--dim);font-size:14px;line-height:1.65;max-width:740px}
+
+h2.sec{font-size:15px;margin:26px 0 10px;color:var(--cyan);letter-spacing:1px;display:flex;align-items:center;gap:9px}
+h2.sec::before{content:'';width:3px;height:15px;border-radius:2px;background:var(--cyan)}
+h2.sec small{font-weight:500;color:var(--dim);font-size:12.5px;letter-spacing:0}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.card h3{margin:0 0 8px;font-size:17px}
+.card p{margin:0 0 8px;font-size:14px;line-height:1.72;color:#CBD9E8}
+.card p:last-child{margin-bottom:0}
+.card p b{color:var(--amber)}
+.card p i{font-style:normal;color:var(--cyan);font-weight:700}
+
+/* 四节课 */
+.tbl{width:100%;border-collapse:collapse;background:var(--panel);border-radius:14px;overflow:hidden}
+.tbl th,.tbl td{padding:10px 10px;border-bottom:1px solid rgba(38,57,79,.85);font-size:13.5px;text-align:left;vertical-align:top}
+.tbl th{font-size:11.5px;color:var(--dim);letter-spacing:.8px;font-weight:700;background:#16263C}
+.tbl td.no{color:var(--violet);font-weight:800;white-space:nowrap;width:52px}
+.tbl td.tm{color:var(--dim);white-space:nowrap;width:70px;font-size:12.5px}
+.tbl td b{color:var(--ink)}
+.tbl tr.miss td{background:rgba(255,143,163,.05)}
+.tbl tr.miss td.no{color:var(--rose)}
+.tbl tr:last-child td{border-bottom:none}
+.badge{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:20px;margin-left:5px;font-weight:700;vertical-align:1px}
+.badge.have{background:rgba(74,222,128,.14);color:var(--green);border:1px solid rgba(74,222,128,.35)}
+.badge.new{background:rgba(255,143,163,.14);color:var(--rose);border:1px solid rgba(255,143,163,.35)}
+
+/* 进度刻度 */
+.meter{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:4px}
+.mt{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:11px 12px;position:relative;overflow:hidden}
+.mt::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--line)}
+.mt.p1::before{background:#4A6B8A}.mt.p2::before{background:var(--cyan)}
+.mt.p3::before{background:var(--amber)}.mt.p4::before{background:var(--green)}
+.mt b{display:block;font-size:18px;font-weight:900;color:var(--ink)}
+.mt span{display:block;font-size:12px;color:var(--dim);margin-top:3px;line-height:1.5}
+
+/* 教法四条 */
+.mgroup{margin-bottom:14px}
+.mgroup>.gh{display:flex;align-items:baseline;gap:8px;margin:0 0 8px}
+.mgroup>.gh b{font-size:14px;letter-spacing:.5px}
+.mgroup>.gh span{font-size:12px;color:var(--dim)}
+.mgroup.r .gh b{color:var(--amber)}
+.mgroup.c .gh b{color:var(--cyan)}
+.mgroup.d .gh b{color:var(--violet)}
+.mgroup.e .gh b{color:var(--green)}
+.mrow{display:grid;grid-template-columns:1.1fr 1fr;gap:0;background:var(--panel);border:1px solid var(--line);
+  border-radius:13px;overflow:hidden;margin-bottom:8px}
+.mrow .l{padding:11px 14px;border-right:1px solid rgba(38,57,79,.8)}
+.mrow .l>b{display:block;font-size:14px;margin-bottom:3px}
+.mrow .l>span{display:block;font-size:12.5px;line-height:1.6;color:var(--dim)}
+.mrow .r{padding:11px 14px;background:var(--panel2)}
+.mrow .r>b{display:block;font-size:10.5px;letter-spacing:1px;color:var(--cyan);margin-bottom:4px}
+.mrow .r>span{display:block;font-size:13px;line-height:1.65;color:#CBD9E8}
+.mrow .r span em{font-style:normal;color:var(--amber);font-weight:700}
+
+/* 视频索引 */
+.vid{display:flex;flex-direction:column;gap:8px}
+.vr{display:flex;align-items:center;gap:12px;background:var(--panel2);border:1px solid var(--line);
+  border-radius:12px;padding:11px 14px;text-decoration:none;color:var(--ink)}
+.vr .ic{width:30px;height:30px;border-radius:9px;background:rgba(155,140,255,.16);color:var(--violet);
+  display:grid;place-items:center;flex:none;font-size:12px;font-weight:900}
+.vr .tx{flex:1;min-width:0}
+.vr .tx>b{display:block;font-size:13.5px}
+.vr .tx>span{display:block;font-size:11.5px;color:var(--dim);margin-top:2px;word-break:break-all}
+.vr .tx>span b{color:var(--cyan)}
+.vr .lg{font-size:11.5px;color:var(--amber);font-weight:800;white-space:nowrap;flex:none}
+
+.tip{margin-top:12px;padding:11px 13px;border-left:3px solid var(--amber);background:rgba(255,194,75,.07);
+  border-radius:0 10px 10px 0;font-size:13.5px;line-height:1.7;color:#D3DFEC}
+.tip b{color:var(--amber)}
+.tip i{font-style:normal;color:var(--cyan)}
+.tip.red{border-left-color:var(--rose);background:rgba(255,143,163,.07)}
+.tip.red b{color:var(--rose)}
+
+.foot{margin-top:24px;padding-top:12px;border-top:1px solid rgba(38,57,79,.7);display:flex;justify-content:space-between;
+  font-size:12px;color:#5B7089}
+
+@media (max-width:760px){
+  h1{font-size:21px}
+  .meter{grid-template-columns:1fr 1fr}
+  .mrow{grid-template-columns:1fr}
+  .mrow .l{border-right:none;border-bottom:1px solid rgba(38,57,79,.8)}
+  .tbl td.tm{display:none}
+}
+
+@media print{
+  body{background:#fff;color:#1D2A38}
+  .bar{display:none}
+  #app{max-width:none;padding:0}
+  h1{font-size:19pt;margin-top:0}
+  h1 em{color:#B07314}
+  .lead,.card p,.mrow .l span,.mrow .r span,.tip,.tbl td,.mt span{color:#33465A}
+  .card,.mrow,.tbl,.mt{background:#fff;border:.4mm solid #D3DDE6;break-inside:avoid;page-break-inside:avoid}
+  h2.sec,.mrow .r b{color:#0E9E93}
+  .card p b,.tip b{color:#B07314}
+  .tbl th{background:#F4F8FA;color:#5D7183}
+  .mrow .r{background:#F7FAFC}
+  .mrow .r span em{color:#B07314}
+  .tbl tr.miss td{background:#FFF6F7}
+  .tip{background:#FFFCF1;border-left-color:#B07314}
+  .tip.red{background:#FFF6F7;border-left-color:#C0566B}
+  .tip.red b{color:#C0566B}
+  .foot{color:#93A4B4}
+  @page{size:A4 portrait;margin:12mm}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="bar">
+    <a class="back" href="index.html" title="返回课程总览">←</a>
+    <div class="kicker">附录 · 教学法 &amp; 视频索引</div>
+    <button class="prt" id="btnPrint">打印这页</button>
+  </div>
+
+  <h1>真正让孩子记住的，是<em>她反复做的那些动作</em></h1>
+  <p class="lead">口诀我们已经拆进课程了。但课堂上她做的十二个小动作，比口诀本身更决定孩子记不记得住——这些动作在视频里没有一句被明说，只是她一直在做。这一页把它们摊开，配上「你在家怎么照做」。</p>
+
+  <h2 class="sec">先搞清楚：这套课一共四节 <small>你拿到的那段只是前两节</small></h2>
+  <table class="tbl">
+    <thead><tr><th>节</th><th>内容</th><th>时长</th><th>对应我们课程里的哪一页</th></tr></thead>
+    <tbody>
+      <tr><td class="no">一</td><td>A → N 的字母音口诀</td><td class="tm">约 30 分</td><td>第一课（口诀卡 + 样课热身）<span class="badge have">已有</span></td></tr>
+      <tr><td class="no">二</td><td>O → Z 的字母音口诀</td><td class="tm">约 27 分</td><td>第一课（口诀卡 + 样课热身）<span class="badge have">已有</span></td></tr>
+      <tr class="miss"><td class="no">三</td><td><b>17 个母音全表 + 重音与弱读 + 写音标两步法 + 规则①②</b></td><td class="tm">约 30 分</td><td>《第三课 · 17 个母音》<span class="badge new">本次补齐</span></td></tr>
+      <tr><td class="no">四</td><td>规则 ③ oo ／ ④ au ou aw ow ／ ⑤ th ch sh ph ng nk</td><td class="tm">约 26 分</td><td>《第二课 · 五条拼读规则》<span class="badge have">已有</span></td></tr>
+    </tbody>
+  </table>
+  <div class="tip"><b>这就是这次搜索最重要的发现：</b>你手上那 57 分钟是「高清修复」的合并版，只到 A–Z 口诀为止。<b>第三节——17 个母音加弱读——才是整套课的分水岭</b>，因为它解释了「为什么 doctor 不能念成刀克拖儿」。这一段已经补成独立一页。</div>
+
+  <h2 class="sec">她自己划的四个进度刻度 <small>原课里明说的百分比</small></h2>
+  <div class="meter">
+    <div class="mt p1"><b>50%</b><span>26 个字母音。子音几乎照抄，这一段是白送的。</span></div>
+    <div class="mt p2"><b>75%</b><span>17 个母音 + 重音弱读 + 先子音后母音的写音标顺序。</span></div>
+    <div class="mt p3"><b>90%</b><span>五条规则。到这里「见词能猜读音」成立。</span></div>
+    <div class="mt p4"><b>100%</b><span>例外与特殊音。她的原话：<i>「学到这儿，以后你会非常轻松。」</i></span></div>
+  </div>
+  <div class="tip">注意 50% → 75% 这一段：<b>从「照抄」跨到「判断」，是整条路上唯一陡的坡</b>。孩子卡住、不想学，八成卡在这里，不在口诀。这一段要放慢，别赶。</div>
+
+  <h2 class="sec">十二条教法 <small>分成四类，每条都给「她怎么做 / 你怎么做」</small></h2>
+
+  <div class="mgroup r">
+    <div class="gh"><b>一 · 重复类</b><span>对抗遗忘，这部分没有任何技巧，只有次数</span></div>
+    <div class="mrow">
+      <div class="l"><b>同一内容练 20 遍</b><span>她带全班齐念一个音，念到十几二十遍才换下一个。不是练到会，是练到不用想。</span></div>
+      <div class="r"><b>你照做</b><span>一个音念 <em>20 遍</em>，中间不许看答案。宁少勿快：今天只过 5 个字母，每个 20 遍，比过 26 个每个 3 遍强。</span></div>
+    </div>
+    <div class="mrow">
+      <div class="l"><b>不断「从头来」</b><span>每学一个新字母，她一定从 A 重新念到当前。全片「从头来」出现了十几次。</span></div>
+      <div class="r"><b>你照做</b><span>每天开始前，把昨天学过的<b>从头串一遍</b>。这就是样课第一屏那个「热身格」存在的理由。</span></div>
+    </div>
+    <div class="mrow">
+      <div class="l"><b>早晚各 3 遍</b><span>作业是具体的动作，不是「回去复习」：早上睁眼念 3 遍、睡前念 3 遍，后来加成「照三餐」。</span></div>
+      <div class="r"><b>你照做</b><span>贴在书桌那张口诀卡，就是为这个动作准备的。<em>每天 3 分钟 × 2 次</em>，比周末补两小时有用得多。</span></div>
+    </div>
+    <div class="mrow">
+      <div class="l"><b>抄到课本封皮上</b><span>让学生把口诀抄在封皮，随手就能看见。她的说法是「永志不忘」。</span></div>
+      <div class="r"><b>你照做</b><span>让孩子<b>自己手抄一遍</b>口诀卡——手写一遍比看十遍强，而且抄的过程就在默记嘴型。</span></div>
+    </div>
+  </div>
+
+  <div class="mgroup c">
+    <div class="gh"><b>二 · 检测类</b><span>齐念能混过去，所以必须抽查</span></div>
+    <div class="mrow">
+      <div class="l"><b>随时点名抽考</b><span>全班齐念时她突然点人：「某某，F 什么？」混在里面的人立刻露馅，当场纠正。</span></div>
+      <div class="r"><b>你照做</b><span>孩子念得顺不代表会。<b>随机抽一个</b>：「L 放后面念什么？」「M 和 N 结尾差在哪？」</span></div>
+    </div>
+    <div class="mrow">
+      <div class="l"><b>追问「你怎么知道」</b><span>她不满足于「cat 念 cat」，要学生说出 C 是「咳咳」、A 是「哎哎」——把口诀变成可解释的推理。</span></div>
+      <div class="r"><b>你照做</b><span>孩子读对一个词，追问一句：<em>「你怎么知道它念这个？」</em>答得出，才是真的会；答不出，是记住了声音。</span></div>
+    </div>
+    <div class="mrow">
+      <div class="l"><b>当场宣布明天抽背</b><span>课后明确说「明天抽背 A 到 N」，制造一点温和的压力。</span></div>
+      <div class="r"><b>你照做</b><span>提前说清下一次要考哪几个字母，<b>不要突袭</b>。有预告的考试是复习，没预告的考试是惩罚。</span></div>
+    </div>
+  </div>
+
+  <div class="mgroup d">
+    <div class="gh"><b>三 · 拆解类</b><span>把陡坡切成台阶</span></div>
+    <div class="mrow">
+      <div class="l"><b>拆开来学</b><span>A–E、F–J 分段教，一次只给一小块，不一口气 26 个。</span></div>
+      <div class="r"><b>你照做</b><span>课程表里的「单元 1 · 五节」就是这个切法：<em>每节 5 个字母</em>，中间隔两天。</span></div>
+    </div>
+    <div class="mrow">
+      <div class="l"><b>由易到难</b><span>先子音（照抄就行）后母音（要判断），先单字母后组合。</span></div>
+      <div class="r"><b>你照做</b><span>别跳步。第三课的母音页一定要在口诀背熟之后再看，否则孩子会同时处理两件难事。</span></div>
+    </div>
+    <div class="mrow">
+      <div class="l"><b>拿旧知识当钩子</b><span>新音一律挂到已知的 26 个字母上——「b 叫 /biː/，但它在 bed 里只是 /b/」。</span></div>
+      <div class="r"><b>你照做</b><span>这就是样课第一节《字母的两个身份》的设计：<b>先把「名字 ≠ 工作音」钉死</b>，后面每一节都只是这个概念的重复。</span></div>
+    </div>
+  </div>
+
+  <div class="mgroup e">
+    <div class="gh"><b>四 · 情绪类</b><span>这类的成本最低，效果最直接</span></div>
+    <div class="mrow">
+      <div class="l"><b>不断夸「厉害吼」</b><span>她把夸奖当节奏用，答对了立刻给，不攒着。</span></div>
+      <div class="r"><b>你照做</b><span>夸<b>具体的动作</b>：「这个 L 的尾巴你收住了」比「你真棒」有效十倍。</span></div>
+    </div>
+    <div class="mrow">
+      <div class="l"><b>不断互动</b><span>多问多答，课堂不给她一个人讲。学生一停下来就走神。</span></div>
+      <div class="r"><b>你照做</b><span>看视频时<b>别按播放就完事</b>。每 30 秒暂停问一句，比连看 30 分钟有用。</span></div>
+    </div>
+  </div>
+
+  <h2 class="sec">视频在哪找 <small>按可用性排序，全部免费</small></h2>
+  <div class="vid">
+    <a class="vr" href="https://www.youtube.com/watch?v=eLSOXxHa8Ps" target="_blank" rel="noopener">
+      <div class="ic">YT</div>
+      <div class="tx"><b>周育如 K.K 音標英文教學（自然發音）· 完整版</b><span>youtube.com/watch?v=eLSOXxHa8Ps　2013-09-30 上传，约 491 万次观看</span></div>
+      <div class="lg">1:55:10</div>
+    </a>
+    <a class="vr" href="https://www.bilibili.com/video/av5032839" target="_blank" rel="noopener">
+      <div class="ic">B</div>
+      <div class="tx"><b>B 站原始搬运（av5032839 / av13735431）</b><span>画面是二十年前的课堂录像，音质一般，但内容完整、无删减</span></div>
+      <div class="lg">1:55:10</div>
+    </a>
+    <a class="vr" href="https://space.bilibili.com/3546871507192789" target="_blank" rel="noopener">
+      <div class="ic">4K</div>
+      <div class="tx"><b>4K 超高清修复 · 无杂音全集</b><span>B 站 UP「小小妹学English」修复版，53.5 万播放 · <b>看这个最省力</b></span></div>
+      <div class="lg">2:13:16</div>
+    </a>
+    <a class="vr" href="https://v.youku.com/v_show/id_XNjQ3MDA5MTY0.html" target="_blank" rel="noopener">
+      <div class="ic">优</div>
+      <div class="tx"><b>优酷 · KK 音标自然发音口诀 完整版</b><span>同一份录像的另一个镜像，B 站失效时用</span></div>
+      <div class="lg">1:53:29</div>
+    </a>
+  </div>
+  <div class="tip">你原来那条 B 站链接（BV1khSEBmEiT）是 UP「亲子缘」的高清修复版，<b>只有 57 分钟</b>——它其实是把前两节并成了一条，所以看不到母音那一段。<b>要看全，用上面 4K 那条。</b></div>
+
+  <h2 class="sec">一句必要的说明：哪些是她的，哪些不是</h2>
+  <div class="card">
+    <p><b>原课里她自己讲的：</b>26 个字母音口诀、四个双读字母、17 个母音的常见音、「第一个母音读重音」、五条拼读规则、写音标的两步顺序、x 在 ex- 里读 /gz/。</p>
+    <p><b>后人整理、但忠实于原课的：</b>网上流传的几份笔记（语雀、今日头条、公众号）把她的口诀抄成表格，内容基本一致，只有中文近似音的字写法不同（「波 / 卜卜 / 波波」）。<i>我们课程用的是你自己定稿的那一版。</i></p>
+    <p><b>不属于她的，别当成她说的：</b>网上有些笔记在后面接了一大段「六大音节类型」「长单词三步法（划音节 → 定重音 → 弱化）」。这些是<b>正规 phonics 教材的内容，但不是这堂课讲的</b>，笔记作者自己也标注了是后来补充的。它们有用，但对 8 岁的孩子来说超纲——<b>等他读出第一个完整句子再学</b>。</p>
+    <p><b>我们主动改的一处：</b>她的口诀用「丝丝 / 咳咳 / 阔阔」这类中文近似音，当钩子极好，但当发音标准会把中文腔钉死。课程里保留口诀，示范音全部换成完整单词。</p>
+  </div>
+
+  <div class="foot"><span>拼读解码局 · 自然拼读启蒙课 · 附录</span><span>教学法 · 视频索引</span></div>
+</div>
+
+<script>
+"use strict";
+document.getElementById('btnPrint').addEventListener('click',function(){ window.print() });
+</script>
+</body>
+</html>
