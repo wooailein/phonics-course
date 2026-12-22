@@ -1,0 +1,29 @@
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+*.swp
+
+# 本地缓存 / 依赖 / 构建产物
+node_modules/
+dist/
+dist-offline/
+build/
+.godot/
+__pycache__/
+*.pyc
+.venv*/
+_chrome_profile*/
+.chrome-*/
+.tmp-chrome*/
+
+# 备份与临时文件
+*.zip
+*.bak
+*.bak.*
+*.log
+*.tmp
+
+# 密钥与私有配置
+.env
+.env.*
+project.private.config.json

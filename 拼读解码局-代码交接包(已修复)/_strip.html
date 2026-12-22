@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>成长序列</title>
+<style>
+  html,body{margin:0;background:#0C1626;}
+  #row{display:flex;gap:4px;padding:16px 12px 10px;align-items:flex-end;}
+  .cell{flex:1;text-align:center;}
+  .box{height:250px;display:flex;align-items:flex-end;justify-content:center;
+       background:radial-gradient(60% 46% at 50% 84%,rgba(46,205,190,.13),transparent 72%);}
+  .box svg{width:150px;height:180px;font-size:150px;}
+  .cap{margin-top:8px;font:600 14px/1.4 -apple-system,"PingFang SC",sans-serif;color:#9FE9E1;}
+  .n{font:700 12px/1 -apple-system,sans-serif;color:#2ECDBE;opacity:.7;margin-bottom:2px}
+</style>
+</head>
+<body>
+<div id="row"></div>
+<script src="_plant.js"></script>
+<script>
+(function(){
+  var caps=['一棵小树苗','长高了，多出一对叶子','开始分叉','枝越来越多',
+            '长成一棵大树','枝头冒出花苞','花朵变大、变多','花谢了，结出果实'];
+  var sizes=[0,1,2,3,4,4,4,4], decos=[0,0,0,0,0,1,2,3];
+  var h='';
+  for(var i=0;i<8;i++){
+    h+='<div class="cell"><div class="n">'+(i+1)+'</div>'+
+       '<div class="box">'+plantSVG(sizes[i],decos[i])+'</div>'+
+       '<div class="cap">'+caps[i]+'</div></div>';
+  }
+  document.getElementById('row').innerHTML=h;
+  document.title='ready';
+})();
+</script>
+</body>
+</html>

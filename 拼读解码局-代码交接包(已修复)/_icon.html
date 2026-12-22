@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden}
+  body{display:grid;place-items:center;
+       background:radial-gradient(125% 105% at 50% 120%,#1D4059 0%,#13293F 46%,#0B1626 100%)}
+  /* 用比画面更紧的取景框，让树占满图标 */
+  #host{width:100%;height:100%;display:grid;place-items:end center}
+  #host svg{width:96%;height:96%;margin-bottom:-2%}
+</style></head><body>
+<div id="host"></div>
+<script src="_plant.js"></script>
+<script>
+  /* size 4 + deco 2：最高最大、正在开花，最像"学得最好的样子" */
+  document.getElementById('host').innerHTML=plantSVG(4,2);
+</script>
+</body></html>
